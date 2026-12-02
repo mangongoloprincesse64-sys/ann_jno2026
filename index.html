@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joyeux Anniversaire Mon Amour ✨</title>
+  <!-- Polices Google Fonts élégantes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #0b0914;
+      --card-bg: rgba(25, 20, 42, 0.78);
+      --accent: #f43f5e;
+      --accent-glow: rgba(244, 63, 94, 0.5);
+      --gold: #fbbf24;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #1b1332 0%, var(--bg-dark) 75%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Fond étoilé animé */
+    #stars-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 24px 18px 80px;
+    }
+
+    /* ================= ÉTAPE 1 : L'ENVELOPPE ================= */
+    #envelope-screen {
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    #envelope-screen.hidden {
+      opacity: 0;
+      transform: scale(0.95);
+      pointer-events: none;
+      display: none;
+    }
+
+    .intro-quote {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      line-height: 1.6;
+      padding: 0 10px;
+      animation: fadeInDown 1s ease;
+    }
+
+    .intro-quote span {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.3rem;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 6px;
+      text-shadow: 0 0 15px var(--accent-glow);
+    }
+
+    /* Design de l'enveloppe 3D */
+    .envelope-wrapper {
+      position: relative;
+      width: 280px;
+      height: 185px;
+      margin: 10px auto 38px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .envelope-wrapper:hover {
+      transform: translateY(-5px);
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: #be123c;
+      border-radius: 0 0 14px 14px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 25px var(--accent-glow);
+    }
+
+    /* Rabat supérieur */
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 140px solid transparent;
+      border-right: 140px solid transparent;
+      border-top: 105px solid #9f1239;
+      transform-origin: top;
+      transition: transform 0.7s ease;
+      z-index: 4;
+    }
+
+    /* Côtés et bas de l'enveloppe */
+    .pocket {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 140px solid #e11d48;
+      border-right: 140px solid #e11d48;
+      border-bottom: 95px solid #f43f5e;
+      border-top: 90px solid transparent;
+      border-radius: 0 0 14px 14px;
+      z-index: 3;
+    }
+
+    /* Petite lettre qui sort */
+    .mini-letter {
+      position: absolute;
+      bottom: 10px;
+      left: 15px;
+      width: 250px;
+      height: 150px;
+      background: #fff1f2;
+      color: #881337;
+      border-radius: 8px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.8rem;
+      transition: transform 0.7s ease 0.2s;
+      z-index: 2;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    /* Cœur sceau */
+    .heart-seal {
+      position: absolute;
+      top: 85px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 28px;
+      z-index: 5;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.4));
+      transition: opacity 0.4s ease;
+    }
+
+    /* État ouvert */
+    .envelope-wrapper.open .flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+    .envelope-wrapper.open .mini-letter {
+      transform: translateY(-75px);
+    }
+    .envelope-wrapper.open .heart-seal {
+      opacity: 0;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f43f5e, #e11d48);
+      color: #fff;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 0 22px var(--accent-glow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.04);
+      box-shadow: 0 0 32px rgba(244, 63, 94, 0.8);
+    }
+
+    /* ================= CONTENU PRINCIPAL ================= */
+    #main-content {
+      display: none;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    #main-content.visible {
+      display: block;
+      opacity: 1;
+    }
+
+    section {
+      margin-bottom: 50px;
+    }
+
+    .script-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.7rem;
+      color: var(--accent);
+      text-align: center;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      text-shadow: 0 0 18px var(--accent-glow);
+    }
+
+    .section-subtitle {
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+
+    /* ================= ÉTAPE 2 : LES 4 CARTES ================= */
+    .cards-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .love-card {
+      background: transparent;
+      height: 135px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .love-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    .love-card.flipped .love-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-front, .card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-front {
+      background: linear-gradient(145deg, rgba(45, 22, 48, 0.85), rgba(22, 16, 36, 0.9));
+    }
+
+    .card-front span {
+      font-size: 1.6rem;
+      margin-bottom: 6px;
+    }
+
+    .card-front p {
+      font-size: 0.95rem;
+      color: #fda4af;
+      font-weight: 500;
+    }
+
+    .card-back {
+      background: linear-gradient(145deg, rgba(65, 24, 52, 0.92), rgba(30, 18, 44, 0.95));
+      transform: rotateY(180deg);
+      border-color: var(--accent);
+    }
+
+    .card-back p {
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: #fff;
+    }
+
+    /* ================= ÉTAPE 3 : LONG MESSAGE D'AMOUR ================= */
+    .letter-box {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 24px;
+      padding: 32px 24px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .letter-box .script-title {
+      text-align: left;
+      font-size: 2.9rem;
+      margin-bottom: 18px;
+    }
+
+    .letter-text p {
+      font-size: 0.96rem;
+      line-height: 1.75;
+      color: #e2e8f0;
+      margin-bottom: 16px;
+      user-select: text; /* Lecture seule */
+    }
+
+    .letter-signature {
+      margin-top: 22px;
+      font-family: 'Great Vibes', cursive;
+      font-size: 2rem;
+      color: var(--gold);
+      text-align: right;
+    }
+
+    .rain-btn-wrap {
+      text-align: center;
+      margin-top: 26px;
+    }
+
+    /* ================= ÉTAPE 4 : LE GÂTEAU D'ANNIVERSAIRE ================= */
+    .cake-section {
+      background: var(--card-bg);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      border-radius: 24px;
+      padding: 32px 20px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .cake-stage {
+      position: relative;
+      height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      margin: 20px 0;
+    }
+
+    /* Bougies */
+    .candles-row {
+      display: flex;
+      gap: 24px;
+      margin-bottom: -4px;
+      z-index: 3;
+    }
+
+    .candle {
+      position: relative;
+      width: 12px;
+      height: 44px;
+      background: repeating-linear-gradient(
+        45deg,
+        #fff,
+        #fff 5px,
+        #f43f5e 5px,
+        #f43f5e 10px
+      );
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .flame {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 20px;
+      background: radial-gradient(ellipse at bottom, #fff 10%, #fbbf24 55%, #f97316 90%);
+      border-radius: 50% 50% 20% 20%;
+      box-shadow: 0 0 16px #fbbf24, 0 0 28px #f97316;
+      animation: flicker 0.4s infinite alternate;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .candle.blown .flame {
+      opacity: 0;
+      transform: translateX(-50%) scale(0);
+    }
+
+    .smoke {
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 50%;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .candle.blown .smoke {
+      animation: riseSmoke 1.4s ease-out forwards;
+    }
+
+    /* Étages du gâteau */
+    .cake-top {
+      width: 170px;
+      height: 46px;
+      background: linear-gradient(to right, #fda4af, #fb7185);
+      border-radius: 12px 12px 4px 4px;
+      position: relative;
+      z-index: 2;
+      box-shadow: inset 0 -6px 0 rgba(0,0,0,0.12);
+    }
+
+    /* Glaçage coulant */
+    .icing {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 16px;
+      background: #fff1f2;
+      border-radius: 12px 12px 8px 8px;
+    }
+
+    .cake-bottom {
+      width: 230px;
+      height: 60px;
+      background: linear-gradient(to right, #be123c, #e11d48);
+      border-radius: 10px 10px 6px 6px;
+      position: relative;
+      box-shadow: inset 0 -8px 0 rgba(0,0,0,0.18);
+    }
+
+    .cake-plate {
+      width: 270px;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 50%;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+    }
+
+    #wish-status {
+      margin-top: 14px;
+      font-size: 0.95rem;
+      color: var(--gold);
+      min-height: 28px;
+      font-weight: 500;
+    }
+
+    .cake-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #111827;
+      border: none;
+      padding: 13px 24px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(251, 191, 36, 0.45);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-gold:hover {
+      transform: scale(1.04);
+    }
+
+    /* Particules flottantes (pluie d'amour / confettis) */
+    .floating-item {
+      position: fixed;
+      top: -30px;
+      z-index: 999;
+      pointer-events: none;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(360deg);
+      }
+    }
+
+    @keyframes flicker {
+      0% { transform: translateX(-50%) scale(1) rotate(-2deg); }
+      100% { transform: translateX(-50%) scale(1.12) rotate(2deg); }
+    }
+
+    @keyframes riseSmoke {
+      0% { opacity: 0.8; transform: translate(-50%, 0) scale(1); }
+      100% { opacity: 0; transform: translate(-30%, -35px) scale(2.5); }
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fond étoilé -->
+  <canvas id="stars-canvas"></canvas>
+
+  <div class="container">
+
+    <!-- ================= ÉTAPE 1 : L'ENVELOPPE ================= -->
+    <div id="envelope-screen">
+      <div class="intro-quote">
+        <!-- MODIFIE SON PRÉNOM ICI -->
+        <span>Joyeux Anniversaire, Mon Amour</span>
+        Aujourd'hui est un jour spécial parce que le monde a eu la chance de te voir naître. J'ai préparé cette petite surprise rien que pour toi,Si tu ouvres cette enveloppe, tu ne verras pas seulement un joyeux anniversaire,tu verras à quel point tu comptes pour moi. Prêt à découvrir ce que tu es à mes yeux ?...
+      </div>
+
+      <div class="envelope-wrapper" id="envelope" onclick="openSurprise()">
+        <div class="envelope"></div>
+        <div class="flap"></div>
+        <div class="mini-letter">Pour toi mon cheri josyves ❤️</div>
+        <div class="pocket"></div>
+        <div class="heart-seal">💛</div>
+      </div>
+
+      <button class="btn-primary" onclick="openSurprise()">
+        Découvrir ma surprise pour toi  💌
+      </button>
+    </div>
+
+    <!-- ================= CONTENU DÉVOILÉ ================= -->
+    <div id="main-content">
+
+      <!-- ÉTAPE 2 : LES 4 CARTES "POURQUOI JE T'AIME" -->
+      <section>
+        <h2 class="script-title">Pourquoi Je T'aime</h2>
+        <p class="section-subtitle">Découvre les 4 raisons qui font battre mon cœur (clique sur chaque carte)</p>
+
+        <div class="cards-grid">
+          <!-- Carte 1 -->
+          <div class="love-card" onclick="this.classList.toggle('flipped')">
+            <div class="love-card-inner">
+              <div class="card-front">
+                <span>✨ 01</span>
+                <p>Appuie pour découvrir la 1ère raison</p>
+              </div>
+              <div class="card-back">
+                <p>Ton cœur en or et ta façon unique de me protéger, de me soutenir et de me faire sentir en sécurité à chaque instant.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Carte 2 -->
+          <div class="love-card" onclick="this.classList.toggle('flipped')">
+            <div class="love-card-inner">
+              <div class="card-front">
+                <span>🔥 02</span>
+                <p>Appuie pour découvrir la 2ème raison</p>
+              </div>
+              <div class="card-back">
+                <p>Ton sourire et ton regard qui illuminent mes journées les plus sombres et dissipent toutes mes inquiétudes.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Carte 3 -->
+          <div class="love-card" onclick="this.classList.toggle('flipped')">
+            <div class="love-card-inner">
+              <div class="card-front">
+                <span>👑 03</span>
+                <p>Appuie pour découvrir la 3ème raison</p>
+              </div>
+              <div class="card-back">
+                <p>Ton ambition, ton courage et l'homme exceptionnel que tu deviens un peu plus chaque jour. Je suis tellement fière de toi.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Carte 4 -->
+          <div class="love-card" onclick="this.classList.toggle('flipped')">
+            <div class="love-card-inner">
+              <div class="card-front">
+                <span>💫 04</span>
+                <p>Appuie pour découvrir la 4ème raison</p>
+              </div>
+              <div class="card-back">
+                <p>La complicité incroyable que nous partageons : nos rires, nos discussions et chaque moment simple qui devient magique avec toi.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ÉTAPE 3 : LONG MESSAGE D'AMOUR AUTOMATIQUE -->
+      <section class="letter-box">
+        <!-- MODIFIE SON PRÉNOM ICI AUSSI -->
+        <h2 class="script-title">Pour toi mon amour,</h2>
+
+        <div class="letter-text">
+          <p>En ce jour si précieux, je veux prendre le temps de te souhaiter un très joyeux anniversaire. Aujourd'hui, le monde célèbre ta naissance, mais pour moi, chaque jour passé à tes côtés est déjà une véritable fête.</p>
+
+          <p>Depuis que tu es entré dans ma vie, tu as apporté une lumière, une force et une douceur que je n'aurais jamais imaginées. Tu es bien plus que l'homme que j'aime : tu es mon meilleur ami, mon confident, mon repère et ma plus belle inspiration.</p>
+
+          <p>Pour cette nouvelle année de ta vie, je prie et je souhaite que Dieu t'accorde une santé de fer, une réussite éclatante dans tous tes projets, la paix du cœur et l'accomplissement de tes rêves les plus grands. Tu mérites tout le bonheur du monde.</p>
+
+          <p>Merci d'être toi, merci pour ton amour et pour tout ce que nous construisons ensemble. Profite pleinement de ta journée, roi de mon cœur. Je t'aime infiniment.</p>
+        </div>
+
+        <div class="letter-signature">À toi pour toujours ❤️</div>
+
+        <div class="rain-btn-wrap">
+          <button class="btn-primary" onclick="triggerLoveRain(['❤️', '💖', '✨', '🌹'])">
+            Envoyer une pluie d'amour 💌
+          </button>
+        </div>
+      </section>
+
+      <!-- ÉTAPE 4 : SOUFFLER LE GÂTEAU -->
+      <section class="cake-section">
+        <h2 class="script-title">Fais un Vœu...</h2>
+        <p class="section-subtitle">Clique sur les bougies ou appuie sur le bouton pour souffler ton gâteau 🎂</p>
+
+        <div class="cake-stage">
+          <div class="candles-row" id="candles-container">
+            <div class="candle" onclick="blowSingleCandle(this)">
+              <div class="flame"></div>
+              <div class="smoke"></div>
+            </div>
+            <div class="candle" onclick="blowSingleCandle(this)">
+              <div class="flame"></div>
+              <div class="smoke"></div>
+            </div>
+            <div class="candle" onclick="blowSingleCandle(this)">
+              <div class="flame"></div>
+              <div class="smoke"></div>
+            </div>
+          </div>
+
+          <div class="cake-top">
+            <div class="icing"></div>
+          </div>
+          <div class="cake-bottom"></div>
+          <div class="cake-plate"></div>
+        </div>
+
+        <div id="wish-status">Les bougies brûlent encore... ✨</div>
+
+        <div class="cake-actions">
+          <button class="btn-gold" onclick="blowAllCandles()">
+            🌬️ Souffler les bougies
+          </button>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script>
+    /* 1. FOND ÉTOILÉ ANIMÉ */
+    const canvas = document.getElementById('stars-canvas');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    for (let i = 0; i < 95; i++) {
+      stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        radius: Math.random() * 1.6 + 0.3,
+        alpha: Math.random(),
+        speed: Math.random() * 0.015 + 0.005,
+        color: Math.random() > 0.3 ? '#fda4af' : '#fde68a'
+      });
+    }
+
+    function animateStars() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      stars.forEach(star => {
+        star.alpha += star.speed;
+        if (star.alpha > 1 || star.alpha < 0.1) star.speed *= -1;
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+        ctx.fillStyle = star.color;
+        ctx.globalAlpha = Math.max(0.1, Math.min(1, star.alpha));
+        ctx.fill();
+      });
+      requestAnimationFrame(animateStars);
+    }
+    animateStars();
+
+    /* 2. OUVERTURE DE L'ENVELOPPE */
+    let opened = false;
+    function openSurprise() {
+      if (opened) return;
+      opened = true;
+
+      const envelope = document.getElementById('envelope');
+      envelope.classList.add('open');
+
+      setTimeout(() => {
+        const envScreen = document.getElementById('envelope-screen');
+        const mainContent = document.getElementById('main-content');
+
+        envScreen.classList.add('hidden');
+        mainContent.style.display = 'block';
+        setTimeout(() => {
+          mainContent.classList.add('visible');
+          triggerLoveRain(['❤️', '✨', '🎉']);
+        }, 50);
+      }, 1100);
+    }
+
+    /* 3. PLUIE D'AMOUR / CONFETTIS */
+    function triggerLoveRain(emojis) {
+      for (let i = 0; i < 32; i++) {
+        setTimeout(() => {
+          const el = document.createElement('div');
+          el.classList.add('floating-item');
+          el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+          el.style.left = Math.random() * 95 + 'vw';
+          el.style.fontSize = (Math.random() * 16 + 16) + 'px';
+          el.style.animationDuration = (Math.random() * 2 + 2.5) + 's';
+          document.body.appendChild(el);
+
+          setTimeout(() => el.remove(), 4600);
+        }, i * 70);
+      }
+    }
+
+    /* 4. SOUFFLER LES BOUGIES DU GÂTEAU */
+    function blowSingleCandle(candleEl) {
+      if (!candleEl.classList.contains('blown')) {
+        candleEl.classList.add('blown');
+        checkAllCandles();
+      }
+    }
+
+    function blowAllCandles() {
+      const candles = document.querySelectorAll('.candle');
+      candles.forEach((candle, index) => {
+        setTimeout(() => {
+          candle.classList.add('blown');
+          if (index === candles.length - 1) {
+            checkAllCandles();
+          }
+        }, index * 200);
+      });
+    }
+
+    let celebrated = false;
+    function checkAllCandles() {
+      const remaining = document.querySelectorAll('.candle:not(.blown)').length;
+      const status = document.getElementById('wish-status');
+
+      if (remaining === 0 && !celebrated) {
+        celebrated = true;
+        status.innerHTML = "🎉 Joyeux Anniversaire ! Que tous tes vœux se réalisent ! 🥂✨";
+        triggerLoveRain(['🎉', '🥂', '🎂', '✨', '❤️', '🥳']);
+      } else if (remaining > 0) {
+        status.innerText = `Encore ${remaining} bougie${remaining > 1 ? 's' : ''} à souffler...`;
+      }
+    }
+  </script>
+</body>
+</html>
